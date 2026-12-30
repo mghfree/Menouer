@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(155deg, #d7dadd 0%, #f1f3f5 50%, #d7dadd 100%);
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #333;
+    }
+    .page-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 16px 24px;
+    }
+    .top-bar {
+      width: 100%;
+      max-width: 420px;
+      text-align: left;
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 12px;
+    }
+    .brand-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .brand-header h1 {
+      margin: 0;
+      font-size: 22px;
+      color: #0b3d70;
+      font-weight: 700;
+    }
+    .brand-header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #666;
+    }
+    .form-box {
+      width: 100%;
+      max-width: 420px;
+      border: 1.5px solid #2b4c72;
+      border-radius: 6px;
+      padding: 18px 16px 20px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #6c757d;
+    }
+    label:first-of-type {
+      margin-top: 0;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="file"] {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #bdbdbd;
+      border-radius: 2px;
+      background: #fff;
+      font-size: 15px;
+      color: #222;
+    }
+    input:focus {
+      outline: none;
+      border-color: #003b73;
+    }
+    #preview {
+      display: none;
+      margin-top: 10px;
+      max-width: 100%;
+      max-height: 160px;
+      border-radius: 4px;
+      border: 1px solid #bdbdbd;
+      object-fit: cover;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .btn-primary {
+      flex: 1;
+      padding: 12px;
+      background: #003566;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: #00284d;
+    }
+    .btn-primary:disabled {
+      background: #7c8a99;
+      cursor: not-allowed;
+    }
+    .btn-reset {
+      background: none;
+      border: none;
+      color: #6c757d;
+      font-size: 14px;
+      font-style: italic;
+      cursor: pointer;
+      padding: 8px 10px;
+    }
+    .btn-reset:hover {
+      color: #003566;
+    }
+    #status {
+      margin-top: 12px;
+      font-size: 13px;
+      text-align: center;
+      min-height: 18px;
+    }
+    .success { color: #188038; font-weight: 600; }
+    .error { color: #c62828; font-weight: 600; }
+    .note {
+      max-width: 420px;
+      text-align: center;
+      font-size: 12px;
+      color: #333;
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+    .bottom-nav {
+      background: #123363;
+      color: #fff;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 6px;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 12px;
+      color: #dce6f5;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .nav-item.active {
+      color: #6495d6;
+    }
+    .nav-item svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="top-bar">Version: 1.0.0</div>
+
+    <div class="brand-header">
+      <h1>نموذج تسجيل البيانات</h1>
+      <p>يرجى إدخال معلوماتك وإرفاق الصورة</p>
+    </div>
+
+    <div class="form-box">
+      <form id="userForm">
+        <label for="name">الاسم (Name)</label>
+        <input type="text" id="name" name="name" required placeholder="أدخل الاسم الكامل">
+
+        <label for="id">المعرّف (ID)</label>
+        <input type="text" id="id" name="id" required placeholder="أدخل رقم المعرّف">
+
+        <label for="email">البريد الإلكتروني (Email)</label>
+        <input type="email" id="email" name="email" required placeholder="example@email.com">
+
+        <label for="mobile">رقم الهاتف (Mobile No)</label>
+        <input type="tel" id="mobile" name="mobile" required placeholder="0X XX XX XX XX">
+
+        <label for="image">الصورة (اختياري، حد أقصى 5MB)</label>
+        <input type="file" id="image" name="image" accept="image/*">
+        <img id="preview" alt="معاينة الصورة">
+
+        <div class="actions">
+          <button type="submit" class="btn-primary" id="submitBtn">متابعة وإرسال</button>
+          <button type="button" class="btn-reset" id="resetBtn">إعادة المحاولة</button>
+        </div>
+
+        <div id="status"></div>
+      </form>
+    </div>
+
+    <div class="note">
+      بإرسال هذا النموذج، فإنك توافق على حفظ البيانات المدخلة في جدول المتابعة.
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <div class="nav-item active" onclick="showInfo('أنت الآن في صفحة التسجيل.')">
+      <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+      <span>التسجيل</span>
+    </div>
+    <div class="nav-item" onclick="showInfo('املأ جميع الحقول المطلوبة ثم اضغط على متابعة وإرسال.')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 4"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
+      <span>مساعدة</span>
+    </div>
+    <div class="nav-item" onclick="showInfo('يمكنك التواصل مع المشرف عبر البريد الإلكتروني.')">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+      <span>تواصل</span>
+    </div>
+    <div class="nav-item" onclick="showInfo('نموذج مرتبط مباشرة بجدول Google Sheets.')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><circle cx="12" cy="7" r="0.6" fill="currentColor"/></svg>
+      <span>حول</span>
+    </div>
+  </nav>
+
+  <script>
+    const form = document.getElementById('userForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const statusDiv = document.getElementById('status');
+    const imageInput = document.getElementById('image');
+    const previewImg = document.getElementById('preview');
+    const MAX_FILE_SIZE_MB = 5;
+
+    let selectedImageData = null;
+
+    function clearForm() {
+      form.reset();
+      selectedImageData = null;
+      previewImg.style.display = 'none';
+      previewImg.src = '';
+      statusDiv.textContent = '';
+      statusDiv.className = '';
+      submitBtn.disabled = false;
+    }
+
+    function showInfo(msg) {
+      statusDiv.textContent = msg;
+      statusDiv.className = '';
+    }
+
+    resetBtn.addEventListener('click', clearForm);
+
+    imageInput.addEventListener('change', function () {
+      const file = this.files && this.files[0];
+      selectedImageData = null;
+      previewImg.style.display = 'none';
+      previewImg.src = '';
+      statusDiv.textContent = '';
+      statusDiv.className = '';
+
+      if (!file) return;
+
+      if (file.size === 0) {
+        statusDiv.textContent = 'ملف الصورة فارغ أو لم يكتمل تحميله.';
+        statusDiv.className = 'error';
+        this.value = '';
+        return;
+      }
+
+      if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
+        statusDiv.textContent = 'حجم الصورة يتجاوز ' + MAX_FILE_SIZE_MB + ' ميغابايت.';
+        statusDiv.className = 'error';
+        this.value = '';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      statusDiv.textContent = 'جارٍ تجهيز الصورة...';
+
+      const reader = new FileReader();
+
+      reader.onload = function (e) {
+        const dataUrl = e.target.result || '';
+        const parts = dataUrl.split(',');
+        if (parts.length < 2) {
+          statusDiv.textContent = 'صيغة الصورة غير مدعومة.';
+          statusDiv.className = 'error';
+          submitBtn.disabled = false;
+          return;
+        }
+
+        const mimeMatch = parts[0].match(/data:(.*?);base64/);
+        const mimeType = file.type || (mimeMatch ? mimeMatch[1] : 'image/jpeg');
+
+        selectedImageData = {
+          base64: parts[1],
+          mimeType: mimeType,
+          fileName: file.name || 'upload.jpg'
+        };
+
+        previewImg.src = dataUrl;
+        previewImg.style.display = 'block';
+        statusDiv.textContent = '';
+        submitBtn.disabled = false;
+      };
+
+      reader.onerror = function () {
+        const reason = reader.error ? reader.error.name + ': ' + reader.error.message : 'سبب غير معروف';
+        statusDiv.textContent = 'تعذر قراءة الصورة (' + reason + ').';
+        statusDiv.className = 'error';
+        selectedImageData = null;
+        imageInput.value = '';
+        submitBtn.disabled = false;
+      };
+
+      reader.readAsDataURL(file);
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      statusDiv.textContent = 'جارٍ الإرسال...';
+      statusDiv.className = '';
+
+      const formData = {
+        name: document.getElementById('name').value,
+        id: document.getElementById('id').value,
+        email: document.getElementById('email').value,
+        mobile: document.getElementById('mobile').value,
+        image: selectedImageData
+      };
+
+      google.script.run
+        .withSuccessHandler(function (res) {
+          statusDiv.textContent = res.message;
+          statusDiv.className = 'success';
+          form.reset();
+          selectedImageData = null;
+          previewImg.style.display = 'none';
+          previewImg.src = '';
+          submitBtn.disabled = false;
+        })
+        .withFailureHandler(function (err) {
+          statusDiv.textContent = 'خطأ: ' + err.message;
+          statusDiv.className = 'error';
+          submitBtn.disabled = false;
+        })
+        .saveFormData(formData);
+    });
+  </script>
+</body>
+</html>
